@@ -1,8 +1,9 @@
+import type { Metadata } from "next";
+import { Poppins, Arvo, Permanent_Marker, Kalam } from "next/font/google";
 import "./globals.css";
+import { themeScript } from "@/lib/theme";
+import AlphaScrollBar from "@/frontend/shared/controls/AlphaScrollBar";
 
-<<<<<<< Updated upstream
-export default function RootLayout({ children }: LayoutProps<"/">) {
-=======
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
@@ -110,13 +111,32 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
->>>>>>> Stashed changes
   return (
     <html
       lang="en"
-      className={`h-full antialiased`}
+      suppressHydrationWarning
+      className={`${poppins.variable} ${arvo.variable} ${permanentMarker.variable} ${kalam.variable} h-full antialiased dark`}
     >
-      <body>{children}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <link
+          rel="preconnect"
+          href="https://fonts.googleapis.com"
+        />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+        />
+      </head>
+      <body>
+        {children}
+        <AlphaScrollBar />
+      </body>
     </html>
   );
 }
