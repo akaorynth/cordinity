@@ -1,2 +1,111 @@
 @import "tailwindcss";
 
+@custom-variant compact (@media (max-width: 860px));
+@custom-variant wide (@media (min-width: 861px));
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
+
+.light {
+  --pure: #000000;
+  --pure-inverse: #ffffff;
+
+  --background: #f8fafc;
+  --surface: #f5f8fc;
+  --surface-elevated: #f1f5f9;
+  --surface-muted: #e2e8f0;
+  --border: #d4dde7;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-subtle: #919fb2;
+
+  --accent-success: #16A34A;
+  --accent-danger: #DC2626;
+  --accent-warning: #E69500;
+
+  --brand-primary: #3D66FF;
+  --brand-highlight: #A8E61F;
+  --brand-accent: #F95B2C;
+}
+
+.dark {
+  --pure: #ffffff;
+  --pure-inverse: #000000;
+
+  --background: #0b1220;
+  --surface: #0f1c2e;
+  --surface-elevated: #162438;
+  --surface-muted: #1e2f45;
+  --border: #2a3d53;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-subtle: #4b5d77;
+
+  --accent-success: #22C55E;
+  --accent-danger: #EF4444;
+  --accent-warning: #FBBF24;
+
+  --brand-primary: #3D66FF;
+  --brand-highlight: #A8E61F;
+  --brand-accent: #F95B2C;
+}
+
+@theme inline {
+  --breakpoint-*: initial;
+  --color-pure: var(--pure);
+  --color-pure-inverse: var(--pure-inverse);
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-subtle: var(--text-subtle);
+
+  --color-accent-success: var(--accent-success);
+  --color-accent-danger: var(--accent-danger);
+  --color-accent-warning: var(--accent-warning);
+
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-highlight: var(--brand-highlight);
+  --color-brand-accent: var(--brand-accent);
+
+  --font-poppins: var(--font-poppins);
+  --font-arvo: var(--font-arvo);
+  --font-marker: var(--font-permanent-marker);
+  --font-kalam: var(--font-kalam);
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-poppins), sans-serif;
+  }
+}
+
+@media (min-width: 1920px) {
+  .fixed-scale {
+    width: 1920px;
+    margin-left: auto;
+    margin-right: auto;
+    zoom: calc(100vw / 1920px);
+  }
+}
